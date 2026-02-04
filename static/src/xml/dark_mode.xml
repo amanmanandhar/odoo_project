@@ -1,0 +1,9 @@
+<template>
+    <t t-name="dark_mode.DarkModeNavbar">
+        <div class="app-title">My Owl Apps</div>
+        <button class="dark-toggle" t-on-click="toggleTheme">
+            <t t-if="!themeState.dark">🌙</t>
+            <t t-else="">🌞</t>
+        </button>
+    </t>
+</template>
