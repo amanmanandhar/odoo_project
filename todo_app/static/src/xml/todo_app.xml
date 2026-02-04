@@ -1,0 +1,36 @@
+<templates>
+    <t t-name="todo_app.Main" owl="1">
+        <div class="container mt-4">
+            <h3 class="text-primary mb-3">Hello To Do</h3>
+            <div class="input-group mb-3">
+                <input type="text"
+                       class="form-control"
+                       placeholder="Add a new task..."
+                       t-model="state.newTask"
+                       t-on-keydown="onKeydown"/>
+                <button class="btn btn-primary" t-on-click="addTask">Add</button>
+            </div>
+            <ul class="list-group">
+                <t t-foreach="state.tasks" t-as="task" t-key="task.id">
+                    <li class="list-group-item d-flex align-items-center justify-content-between">
+                        <div>
+                            <input type="checkbox"
+                                   class="form-check-input me-2"
+                                   style="border: 2px solid #333"
+                                   t-att-checked="task.is_done"
+                                   t-on-click="() => this.toggleTask(task)"/>
+                            <span t-att-class="task.is_done ? 'text-muted text-decoration-line-through' : ''">
+                                <t t-esc="task.name"/>
+                            </span>
+
+                        </div>
+                        <button class="btn btn-outline-danger"
+                                t-on-click="() => this.deleteTask(task)">
+                            🗑️
+                        </button>
+                    </li>
+                </t>
+            </ul>
+        </div>
+    </t>
+</templates>
