@@ -1,0 +1,70 @@
+<t t-name="erp_health_monitor.Dashboard">
+    <div class="health_dashboard">
+        <h2>ERP HEALTH MONITOR</h2>
+        <div t-if="state.loading" class="loading-state">Loading...</div>
+        <div t-if="state.error" class="error-state">
+            Error: <t t-esc="state.error"/>
+        </div>
+        <div t-if="!state.loading and !state.error" class="metrics">
+
+            <div class="metric-card" t-att-data-status="getStatus('cpu', state.metrics.cpu)">
+                <div class="metric-header">
+                    <div class="metric-label">CPU Usage</div>
+                    <span class="status-badge" t-att-class="'status-' + getStatus('cpu', state.metrics.cpu)">
+                        <t t-esc="getStatusText('cpu', state.metrics.cpu)"/>
+                    </span>
+                </div>
+                <div class="metric-value"><t t-esc="state.metrics.cpu"/>%</div>
+                <div class="metric-bar">
+                    <div class="metric-bar-fill" t-att-style="'width: ' + state.metrics.cpu + '%'"></div>
+                </div>
+            </div>
+
+
+            <div class="metric-card" t-att-data-status="getStatus('memory', state.metrics.memory)">
+                <div class="metric-header">
+                    <div class="metric-label">Memory Usage</div>
+                    <span class="status-badge" t-att-class="'status-' + getStatus('memory', state.metrics.memory)">
+                        <t t-esc="getStatusText('memory', state.metrics.memory)"/>
+                    </span>
+                </div>
+                <div class="metric-value"><t t-esc="state.metrics.memory"/>%</div>
+                <div class="metric-bar">
+                    <div class="metric-bar-fill" t-att-style="'width: ' + state.metrics.memory + '%'"></div>
+                </div>
+            </div>
+
+
+            <div class="metric-card" t-att-data-status="getStatus('disk', state.metrics.disk)">
+                <div class="metric-header">
+                    <div class="metric-label">Disk Usage</div>
+                    <span class="status-badge" t-att-class="'status-' + getStatus('disk', state.metrics.disk)">
+                        <t t-esc="getStatusText('disk', state.metrics.disk)"/>
+                    </span>
+                </div>
+                <div class="metric-value"><t t-esc="state.metrics.disk"/>%</div>
+                <div class="metric-bar">
+                    <div class="metric-bar-fill" t-att-style="'width: ' + state.metrics.disk + '%'"></div>
+                </div>
+            </div>
+
+
+            <div class="metric-card" data-status="info">
+                <div class="metric-header">
+                    <div class="metric-label">Active Users</div>
+                    <span class="status-badge status-info">Active</span>
+                </div>
+                <div class="metric-value"><t t-esc="state.metrics.users"/></div>
+            </div>
+
+
+            <div class="metric-card" data-status="info">
+                <div class="metric-header">
+                    <div class="metric-label">Active Cron Jobs</div>
+                    <span class="status-badge status-info">Running</span>
+                </div>
+                <div class="metric-value"><t t-esc="state.metrics.failed_crons"/></div>
+            </div>
+        </div>
+    </div>
+</t>

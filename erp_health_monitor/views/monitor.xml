@@ -1,0 +1,15 @@
+<odoo>
+    <record id="action_erp_health" model="ir.actions.client">
+        <field name="name">ERP HEALTH MONITOR</field>
+        <field name="tag">erp_health_dashboard</field>
+    </record>
+
+    <menuitem id="menu_erp_health_root"
+              name="ERP Health"
+              sequence="10"/>
+    <menuitem id="menu_erp_health_dashboard"
+              name="Health Monitor"
+              parent="menu_erp_health_root"
+              action="action_erp_health"
+              sequence="1"/>
+</odoo>
